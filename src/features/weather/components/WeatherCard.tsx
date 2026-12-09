@@ -1,13 +1,17 @@
 import { Droplets, Eye, Gauge, Sunrise, Sunset, Wind } from "lucide-react";
-import { FC, useRef } from "react";
+import { FC, lazy, Suspense, useRef } from "react";
 import { useUnits } from "../../../shared/hooks/useUnits";
 import { Card } from "../../../shared/ui/Card";
 import { FavoriteButton } from "../../favorites/FavoriteButton";
 import type { CurrentWeather, DailyForecast, Place } from "../api/types";
 import { formatDistance, formatTemp, formatTime, formatWind } from "../format";
 import { MetricTile } from "./MetricTile";
-import { WeatherFx } from "./WeatherFx";
 import { WeatherIcon } from "./WeatherIcon";
+
+// The WebGL/particle engine is decorative, so it is loaded after the card.
+const WeatherFx = lazy(() =>
+  import("./WeatherFx").then((m) => ({ default: m.WeatherFx }))
+);
 
 interface IProps {
   place: Place;
@@ -21,11 +25,13 @@ export const WeatherCard: FC<IProps> = ({ place, weather, today }) => {
 
   return (
     <Card className="relative animate-fade-in overflow-hidden p-6 sm:p-8">
-      <WeatherFx
-        condition={weather.condition}
-        isNight={weather.isNight}
-        anchorRef={iconRef}
-      />
+      <Suspense fallback={null}>
+        <WeatherFx
+          condition={weather.condition}
+          isNight={weather.isNight}
+          anchorRef={iconRef}
+        />
+      </Suspense>
       <div className="relative">
         <div className="flex items-start justify-between gap-4">
           <div>

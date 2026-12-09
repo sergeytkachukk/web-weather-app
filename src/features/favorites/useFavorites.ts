@@ -1,14 +1,14 @@
-import {
-  arrayRemove,
-  arrayUnion,
-  doc,
-  getDoc,
-  setDoc,
-} from "firebase/firestore";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { db } from "../../shared/lib/firebase";
 import { useAuth } from "../auth/AuthContext";
 import type { Place } from "../weather/api/types";
+
+const loadFirestore = async () => {
+  const [firestore, { db }] = await Promise.all([
+    import("firebase/firestore"),
+    import("../../shared/lib/firebase"),
+  ]);
+  return { ...firestore, db };
+};
 
 /**
  * Favorites live in the `favorites` array of the user's profile document
@@ -43,19 +43,23 @@ export const useFavorites = () => {
     enabled: Boolean(uid),
     staleTime: Infinity,
     queryFn: async () => {
+      const { db, doc, getDoc } = await loadFirestore();
       const snapshot = await getDoc(doc(db, "users", uid as string));
       return (snapshot.data()?.favorites ?? []) as Place[];
     },
   });
 
   const mutation = useMutation({
-    mutationFn: ({ place, add }: { place: Place; add: boolean }) =>
+    mutationFn: async ({ place, add }: { place: Place; add: boolean }) => {
+      const { db, doc, setDoc, arrayUnion, arrayRemove } =
+        await loadFirestore();
       // merge: the profile doc may not exist yet (e.g. Google sign-in).
-      setDoc(
+      await setDoc(
         doc(db, "users", uid as string),
         { favorites: add ? arrayUnion(place) : arrayRemove(place) },
         { merge: true }
-      ),
+      );
+    },
     onMutate: async ({ place, add }) => {
       await queryClient.cancelQueries({ queryKey: key });
       const previous = queryClient.getQueryData<Place[]>(key) ?? [];
