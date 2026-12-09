@@ -1,5 +1,5 @@
 import { Box, styled, Typography } from "@mui/material";
-import { ReactComponent as clearDay } from "../assets/clear-day.svg";
+import clearDay from "../assets/clear-day.svg?react";
 
 const HeaderWrapper = styled(Box)(({ theme }) => ({
   marginTop: 0,

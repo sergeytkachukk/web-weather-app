@@ -1,7 +1,7 @@
-import React, { FC } from "react";
+import { FC } from "react";
 import Typography, { TypographyProps } from "@mui/material/Typography";
 
-interface WhiteTypographyProps extends TypographyProps {}
+type WhiteTypographyProps = TypographyProps
 
 export const WhiteTypography: FC<WhiteTypographyProps> = (props) => (
   <Typography {...props} sx={{ color: "#fff" }} />

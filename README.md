@@ -6,7 +6,8 @@ Simple Weather App provides users with real-time weather information, allowing t
 
 - **TypeScript**: A superset of JavaScript that adds static typing to the language.
 - **Material-UI (MUI)**: A popular React UI framework for building responsive and attractive user interfaces.
-- **styled-components**: A CSS-in-JS library for styling React components.
+- **Vite**: Fast dev server and build tool.
+- **Emotion** (via MUI `styled`): CSS-in-JS styling.
 - **React Hooks**: Leveraging the power of functional components and hooks for state management and side effects.
 - **eslint**: A pluggable and configurable linter tool for identifying and fixing problems in JavaScript code.
 - API: https://openweathermap.org
@@ -14,19 +15,16 @@ Simple Weather App provides users with real-time weather information, allowing t
 
 ## Getting Started
 
-To get started with the Weather App locally, follow these steps:
+Requires Node 18+ and yarn.
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/sergeytkachukk/web-weather-app.git
-   cd weather-app
+```bash
+git clone https://github.com/sergeytkachukk/web-weather-app.git
+cd web-weather-app
+cp .env.example .env   # then put your OpenWeatherMap key into .env
+yarn
+yarn dev
+```
 
-2. Install dependencies:
-   ```bash
-   yarn
-   
-3. Run the application:
-   ```bash
-   yarn start
-   
-  The app should now be accessible at http://localhost:3000
+The app is available at http://localhost:3000
+
+Scripts: `yarn build`, `yarn typecheck`, `yarn lint`, `yarn format`.
