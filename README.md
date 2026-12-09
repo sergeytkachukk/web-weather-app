@@ -5,9 +5,10 @@ Simple Weather App provides users with real-time weather information, allowing t
 ## Build with:
 
 - **TypeScript**: A superset of JavaScript that adds static typing to the language.
-- **Material-UI (MUI)**: A popular React UI framework for building responsive and attractive user interfaces.
+- **Tailwind CSS**: Utility-first styling with design tokens (CSS variables) and light/dark themes.
+- **Headless UI** and **lucide-react**: Accessible combobox and icons.
+- **TanStack Query**: Data fetching, caching and request cancellation.
 - **Vite**: Fast dev server and build tool.
-- **Emotion** (via MUI `styled`): CSS-in-JS styling.
 - **React Hooks**: Leveraging the power of functional components and hooks for state management and side effects.
 - **eslint**: A pluggable and configurable linter tool for identifying and fixing problems in JavaScript code.
 - Weather data: [Open-Meteo](https://open-meteo.com) (forecast and city search, no API key needed); reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com)

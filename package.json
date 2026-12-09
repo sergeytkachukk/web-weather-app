@@ -13,16 +13,17 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@emotion/react": "^11.13.0",
-    "@emotion/styled": "^11.13.0",
-    "@mui/icons-material": "^5.16.0",
-    "@mui/material": "^5.16.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@headlessui/react": "^2",
     "@tanstack/react-query": "^5",
     "axios": "^1.7.0",
+    "clsx": "^2.1.1",
     "firebase": "^10.12.2",
+    "lucide-react": "^1.89.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0"
+    "react-router-dom": "^6.26.0",
+    "tailwind-merge": "^3.7.3"
   },
   "resolutions": {
     "eslint-visitor-keys": "^4.2.0",
@@ -33,10 +34,13 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.7.1",
     "eslint": "^9.9.0",
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.9.0",
+    "postcss": "^8.5.34",
     "prettier": "^3.3.3",
+    "tailwindcss": "^3.4.17",
     "typescript": "^5.5.4",
     "typescript-eslint": "^8.2.0",
     "vite": "^5.4.2",

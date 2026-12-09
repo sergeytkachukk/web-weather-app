@@ -1,14 +1,65 @@
-body {
-  width: 100%;
-  margin: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
-    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens. Values are space-separated RGB channels. */
+:root {
+  --bg: 241 245 251;
+  --surface: 255 255 255;
+  --surface-muted: 237 242 250;
+  --border: 218 226 240;
+  --fg: 15 23 42;
+  --muted: 71 85 105;
+  --accent: 37 99 235;
+  --accent-fg: 255 255 255;
+  --danger: 185 28 28;
+  --shadow: 15 23 42;
+  /* Decorative page glow; later tinted per weather condition. */
+  --glow: 59 130 246;
+  color-scheme: light;
 }
 
-code {
-  font-family:
-    source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+.dark {
+  --bg: 8 12 24;
+  --surface: 17 24 42;
+  --surface-muted: 27 36 60;
+  --border: 40 52 80;
+  --fg: 241 245 249;
+  --muted: 148 163 184;
+  --accent: 96 165 250;
+  --accent-fg: 8 12 24;
+  --danger: 248 113 113;
+  --shadow: 0 0 0;
+  --glow: 59 130 246;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply min-h-screen bg-bg font-sans text-fg;
+    background-image: radial-gradient(
+      60rem 36rem at 50% -8rem,
+      rgb(var(--glow) / 0.16),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

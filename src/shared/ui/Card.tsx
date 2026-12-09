@@ -1,0 +1,15 @@
+import { HTMLAttributes } from "react";
+import { cn } from "../lib/cn";
+
+export const Card = ({
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement>) => (
+  <div
+    className={cn(
+      "rounded-3xl border border-border/70 bg-surface/80 shadow-card backdrop-blur",
+      className
+    )}
+    {...props}
+  />
+);

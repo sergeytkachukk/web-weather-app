@@ -1,25 +1,12 @@
 import { FC, FormEvent, useState } from "react";
-import { Alert, Button, Container, TextField, styled } from "@mui/material";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { db, signUpWithEmailAndPassword } from "../../../shared/lib/firebase";
-import { WhiteTypography } from "../../../shared/components/WhiteTypography";
+import { Alert } from "../../../shared/ui/Alert";
+import { Button } from "../../../shared/ui/Button";
+import { TextField } from "../../../shared/ui/TextField";
 import { getAuthErrorMessage } from "../errors";
-
-const FormContainer = styled(Container)(({ theme }) => ({
-  marginTop: theme.spacing(8),
-}));
-
-const Form = styled("form")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: theme.spacing(2),
-}));
-
-const StyledTextField = styled(TextField)({
-  "& fieldset": { borderRadius: 10 },
-});
+import { AuthLayout } from "./AuthLayout";
 
 export const SignupForm: FC = () => {
   const [email, setEmail] = useState("");
@@ -54,56 +41,52 @@ export const SignupForm: FC = () => {
   };
 
   return (
-    <FormContainer maxWidth="xs">
-      <Form onSubmit={handleSubmit}>
-        <WhiteTypography
-          variant="h5"
-          component="h1"
-          sx={{ color: "text.primary" }}
-        >
-          Sign up
-        </WhiteTypography>
+    <AuthLayout
+      title="Create account"
+      subtitle="Save cities and keep your settings."
+    >
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        {error && <Alert>{error}</Alert>}
 
-        {error && (
-          <Alert severity="error" sx={{ width: "100%" }}>
-            {error}
-          </Alert>
-        )}
-
-        <StyledTextField
+        <TextField
           label="Email"
           type="email"
           autoComplete="email"
           required
-          fullWidth
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <StyledTextField
+        <TextField
           label="Password"
           type="password"
           autoComplete="new-password"
+          minLength={6}
           required
-          fullWidth
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
 
-        <StyledTextField
+        <TextField
           label="Confirm password"
           type="password"
           autoComplete="new-password"
           required
-          fullWidth
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
         />
 
-        <Button type="submit" variant="contained" disabled={submitting}>
+        <Button type="submit" fullWidth disabled={submitting}>
           Sign up
         </Button>
-      </Form>
-    </FormContainer>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-muted">
+        Already have an account?{" "}
+        <Link to="/login" className="font-medium text-accent hover:underline">
+          Log in
+        </Link>
+      </p>
+    </AuthLayout>
   );
 };

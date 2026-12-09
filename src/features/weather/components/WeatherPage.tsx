@@ -1,20 +1,11 @@
-import { CircularProgress, styled } from "@mui/material";
 import { useState } from "react";
-import { ErrorCard } from "./ErrorCard";
-import { SearchInput } from "./SearchInput";
-import { WeatherCard } from "./WeatherCard";
+import { Alert } from "../../../shared/ui/Alert";
+import { Spinner } from "../../../shared/ui/Spinner";
 import { useDetectedPlace, useWeather } from "../hooks/useWeather";
 import { useGeolocation } from "../hooks/useGeolocation";
 import type { Place } from "../api/types";
-
-const Content = styled("main")(({ theme }) => ({
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "center",
-  alignItems: "center",
-  padding: theme.spacing(5),
-  gap: theme.spacing(3),
-}));
+import { SearchInput } from "./SearchInput";
+import { WeatherCard } from "./WeatherCard";
 
 export const WeatherPage = () => {
   const [selected, setSelected] = useState<Place | null>(null);
@@ -36,23 +27,22 @@ export const WeatherPage = () => {
     !selected && (geo.status === "denied" || geo.status === "unsupported");
 
   return (
-    <Content>
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 pb-16 pt-2 sm:px-6">
       <SearchInput onSelect={setSelected} />
 
-      {(isFetching || waitingForLocation) && (
-        <CircularProgress aria-label="Loading weather" />
-      )}
-
       {error ? (
-        <ErrorCard message={error.message} />
+        <Alert title="Couldn't load the weather">{error.message}</Alert>
       ) : needsSearch ? (
-        <ErrorCard
-          title="Location unavailable"
-          message="Search for a city to see its weather."
-        />
+        <Alert title="Location unavailable">
+          Search for a city to see its weather.
+        </Alert>
+      ) : place && data ? (
+        <WeatherCard place={place} weather={data.current} />
       ) : (
-        place && data && <WeatherCard place={place} weather={data.current} />
+        (isFetching || waitingForLocation) && (
+          <Spinner label="Loading weather" className="py-16" />
+        )
       )}
-    </Content>
+    </main>
   );
 };
