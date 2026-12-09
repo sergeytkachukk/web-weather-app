@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { styled } from "@mui/material";
 import axios from "axios";
 import { ErrorCard } from "./ErrorCard";
@@ -37,7 +37,7 @@ export const MainContent = () => {
       setLoading(true);
       setSearchError(null);
       try {
-        let url = `${process.env.REACT_APP_API_URL}/weather?appid=${process.env.REACT_APP_API_KEY}`;
+        let url = `${import.meta.env.VITE_API_URL}/weather?appid=${import.meta.env.VITE_API_KEY}`;
         if (lat && lon) {
           url += `&lat=${lat}&lon=${lon}`;
         } else {

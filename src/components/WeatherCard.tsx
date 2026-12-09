@@ -1,5 +1,5 @@
 import { Box, Card, CardContent, styled } from "@mui/material";
-import React, { FC } from "react";
+import { FC } from "react";
 import { WeatherBottomInfo } from "./WeatherBottomInfo";
 import { WeatherIcon } from "./WeatherIcon";
 import { WhiteTypography } from "./WhiteTypography";

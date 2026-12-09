@@ -1,4 +1,4 @@
-import React, { useState, FC, ChangeEvent } from "react";
+import { useState, FC, ChangeEvent } from "react";
 import { Button, TextField, Container } from "@mui/material";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
@@ -60,7 +60,7 @@ export const SignupForm: FC = () => {
         fullName: "Default Name",
         settings: {},
       });
-      navigate("/location-permission");
+      navigate("/main");
     } catch (error) {
       console.error("Error signing up: ", error);
       alert("Signup failed. Check console for details.");

@@ -1,6 +1,6 @@
 import SearchIcon from "@mui/icons-material/Search";
 import { IconButton, InputBase, styled } from "@mui/material";
-import React, { FC } from "react";
+import { FC } from "react";
 
 const SearchWrapper = styled("div")(({ theme }) => ({
   display: "flex",

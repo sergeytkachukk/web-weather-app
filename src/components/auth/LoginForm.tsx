@@ -1,4 +1,4 @@
-import React, { useState, FC } from "react";
+import { useState, FC } from "react";
 import {
   Button,
   TextField,
@@ -67,7 +67,7 @@ export const LoginForm: FC = () => {
       );
       console.log("User logged in: ", userCredential.user);
       navigate("/main");
-    } catch (error) {
+    } catch {
       setError("Login or password is incorrect");
     }
   };
@@ -77,7 +77,7 @@ export const LoginForm: FC = () => {
       const userCredential = await signInWithPopUp();
       console.log("User logged in with Google: ", userCredential.user);
       navigate("/main");
-    } catch (error) {
+    } catch {
       setError("Login with Google failed");
     }
   };

@@ -1,12 +1,12 @@
-import { ReactComponent as ClearDayIcon } from "../assets/clear-day.svg";
-import { ReactComponent as ClearNightIcon } from "../assets/clear-night.svg";
-import { ReactComponent as CloudyIcon } from "../assets/cloudy.svg";
-import { ReactComponent as RainIcon } from "../assets/rain.svg";
-import { ReactComponent as FogIcon } from "../assets/fog.svg";
-import { ReactComponent as MistIcon } from "../assets/mist.svg";
-import { ReactComponent as SnowIcon } from "../assets/snow.svg";
-import { ReactComponent as DrizzleIcon } from "../assets/drizzle.svg";
-import { ReactComponent as ThunderstormsIcon } from "../assets/thunderstorms-day-rain.svg";
+import ClearDayIcon from "../assets/clear-day.svg?react";
+import ClearNightIcon from "../assets/clear-night.svg?react";
+import CloudyIcon from "../assets/cloudy.svg?react";
+import RainIcon from "../assets/rain.svg?react";
+import FogIcon from "../assets/fog.svg?react";
+import MistIcon from "../assets/mist.svg?react";
+import SnowIcon from "../assets/snow.svg?react";
+import DrizzleIcon from "../assets/drizzle.svg?react";
+import ThunderstormsIcon from "../assets/thunderstorms-day-rain.svg?react";
 
 interface WeatherIconList {
   [key: string]: React.ComponentType<React.SVGProps<SVGSVGElement>>;
