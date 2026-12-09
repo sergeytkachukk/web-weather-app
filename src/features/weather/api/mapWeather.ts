@@ -49,8 +49,8 @@ export const mapWeather = ({
 
   return {
     current: {
-      temperature: Math.round(current.temperature_2m),
-      feelsLike: Math.round(current.apparent_temperature),
+      temperature: current.temperature_2m,
+      feelsLike: current.apparent_temperature,
       condition: now.condition,
       description: now.description,
       humidity: current.relative_humidity_2m,
@@ -64,7 +64,7 @@ export const mapWeather = ({
       const idx = start + i;
       return {
         time,
-        temperature: Math.round(hourly.temperature_2m[idx]),
+        temperature: hourly.temperature_2m[idx],
         condition: describeWeatherCode(hourly.weather_code[idx]).condition,
         isNight: hourly.is_day[idx] === 0,
         precipitationProbability: hourly.precipitation_probability[idx] ?? 0,
@@ -78,8 +78,8 @@ export const mapWeather = ({
         date,
         condition,
         description,
-        tempMax: Math.round(daily.temperature_2m_max[i]),
-        tempMin: Math.round(daily.temperature_2m_min[i]),
+        tempMax: daily.temperature_2m_max[i],
+        tempMin: daily.temperature_2m_min[i],
         precipitationProbability: daily.precipitation_probability_max[i] ?? 0,
         sunrise: daily.sunrise[i],
         sunset: daily.sunset[i],

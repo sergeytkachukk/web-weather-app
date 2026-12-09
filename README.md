@@ -14,6 +14,14 @@ Simple Weather App provides users with real-time weather information, allowing t
 - Weather data: [Open-Meteo](https://open-meteo.com) (forecast and city search, no API key needed); reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com)
 - **axios**: A promise-based HTTP client for making requests to external APIs.
 
+## Features
+
+- Current weather for your location or any searched city (autocomplete)
+- Next 24 hours (chart + hourly strip) and a 7-day forecast
+- Sky-tinted background that follows the weather and time of day
+- °C/°F (metric/imperial) switch, light/dark/system theme
+- Log in (Firebase) to save favorite cities
+
 ## Getting Started
 
 Requires Node 18+ and yarn. No API keys are needed for the weather data.

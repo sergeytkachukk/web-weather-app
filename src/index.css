@@ -14,8 +14,8 @@
   --accent-fg: 255 255 255;
   --danger: 185 28 28;
   --shadow: 15 23 42;
-  /* Decorative page glow; later tinted per weather condition. */
-  --glow: 59 130 246;
+  /* Page gradient; tinted per weather condition via [data-sky]. */
+  --sky-top: 214 226 247;
   color-scheme: light;
 }
 
@@ -30,8 +30,132 @@
   --accent-fg: 8 12 24;
   --danger: 248 113 113;
   --shadow: 0 0 0;
-  --glow: 59 130 246;
+  --sky-top: 15 23 48;
   color-scheme: dark;
+}
+
+/* Weather-dependent page tint. Light values are pastel so dark text stays readable. */
+html[data-sky="clear"] {
+  --sky-top: 160 205 252;
+}
+html[data-sky="clouds"] {
+  --sky-top: 195 205 220;
+}
+html[data-sky="rain"] {
+  --sky-top: 165 180 205;
+}
+html[data-sky="storm"] {
+  --sky-top: 150 160 195;
+}
+html[data-sky="snow"] {
+  --sky-top: 215 232 248;
+}
+html[data-sky="fog"] {
+  --sky-top: 205 210 218;
+}
+html[data-sky="night"] {
+  --sky-top: 150 160 210;
+}
+
+html.dark[data-sky="clear"] {
+  --sky-top: 22 64 120;
+}
+html.dark[data-sky="clouds"] {
+  --sky-top: 38 50 70;
+}
+html.dark[data-sky="rain"] {
+  --sky-top: 28 44 70;
+}
+html.dark[data-sky="storm"] {
+  --sky-top: 38 34 72;
+}
+html.dark[data-sky="snow"] {
+  --sky-top: 52 72 100;
+}
+html.dark[data-sky="fog"] {
+  --sky-top: 48 54 64;
+}
+html.dark[data-sky="night"] {
+  --sky-top: 20 24 64;
+}
+
+/* Weather animation layer (see WeatherAnimation.tsx). Particles fall relative to the
+   layer's own height via container query units. */
+.fx-layer {
+  container-type: size;
+}
+
+@keyframes fx-rain {
+  from {
+    transform: translate3d(0, -12cqh, 0);
+  }
+  to {
+    transform: translate3d(-5cqh, 112cqh, 0);
+  }
+}
+@keyframes fx-snow {
+  0% {
+    transform: translate3d(0, -8cqh, 0);
+  }
+  50% {
+    transform: translate3d(var(--sway, 14px), 50cqh, 0);
+  }
+  100% {
+    transform: translate3d(0, 108cqh, 0);
+  }
+}
+@keyframes fx-drift {
+  from {
+    transform: translate3d(-18%, 0, 0);
+  }
+  to {
+    transform: translate3d(18%, 0, 0);
+  }
+}
+@keyframes fx-glow {
+  from {
+    transform: scale(0.94);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+@keyframes fx-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes fx-flash {
+  0%,
+  90%,
+  100% {
+    opacity: 0;
+  }
+  91% {
+    opacity: 0.55;
+  }
+  92.5% {
+    opacity: 0.05;
+  }
+  94% {
+    opacity: 0.8;
+  }
+  97% {
+    opacity: 0;
+  }
+}
+
+/* Decorative only: with reduced motion there is nothing to show. */
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer {
+    display: none;
+  }
 }
 
 @layer base {
@@ -42,10 +166,10 @@
 
   body {
     @apply min-h-screen bg-bg font-sans text-fg;
-    background-image: radial-gradient(
-      60rem 36rem at 50% -8rem,
-      rgb(var(--glow) / 0.16),
-      transparent 70%
+    background-image: linear-gradient(
+      180deg,
+      rgb(var(--sky-top)) 0,
+      rgb(var(--bg)) 36rem
     );
     background-repeat: no-repeat;
   }
@@ -59,6 +183,7 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
