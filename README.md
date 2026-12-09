@@ -35,4 +35,6 @@ yarn dev
 
 The app is available at http://localhost:3000
 
-Scripts: `yarn build`, `yarn typecheck`, `yarn lint`, `yarn format`.
+Scripts: `yarn build`, `yarn typecheck`, `yarn lint`, `yarn test` (Vitest + Testing Library), `yarn format`.
+
+CI (GitHub Actions) runs typecheck, lint, tests and the build on every pull request. Firebase and the weather-effects engine are loaded lazily, so the first paint does not wait for them.

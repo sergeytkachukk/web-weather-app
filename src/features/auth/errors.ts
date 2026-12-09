@@ -1,5 +1,3 @@
-import { FirebaseError } from "firebase/app";
-
 const MESSAGES: Record<string, string> = {
   "auth/invalid-credential": "Email or password is incorrect",
   "auth/user-not-found": "Email or password is incorrect",
@@ -12,6 +10,12 @@ const MESSAGES: Record<string, string> = {
   "auth/popup-closed-by-user": "Sign-in was cancelled",
 };
 
-export const getAuthErrorMessage = (error: unknown): string =>
-  (error instanceof FirebaseError && MESSAGES[error.code]) ||
-  "Something went wrong, please try again";
+const errorCode = (error: unknown): string | undefined =>
+  typeof error === "object" && error !== null && "code" in error
+    ? String((error as { code: unknown }).code)
+    : undefined;
+
+export const getAuthErrorMessage = (error: unknown): string => {
+  const code = errorCode(error);
+  return (code && MESSAGES[code]) || "Something went wrong, please try again";
+};

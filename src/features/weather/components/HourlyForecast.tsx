@@ -52,7 +52,13 @@ export const HourlyForecast = ({ hours }: { hours: Hour[] }) => {
     >
       <h2 className="mb-3 text-sm font-medium text-muted">Next 24 hours</h2>
 
-      <div className="-mx-2 overflow-x-auto px-2 pb-2">
+      {/* Focusable so keyboard users can scroll the strip (WCAG 2.1.1). */}
+      <div
+        role="region"
+        aria-label="Hourly forecast, scrollable"
+        tabIndex={0}
+        className="-mx-2 overflow-x-auto rounded-2xl px-2 pb-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+      >
         <div
           role="list"
           aria-label="Hourly forecast"
@@ -64,11 +70,8 @@ export const HourlyForecast = ({ hours }: { hours: Hour[] }) => {
             <div
               key={hour.time}
               role="listitem"
-              tabIndex={0}
               aria-label={`${i === 0 ? "Now" : formatHour(hour.time)}: ${formatTemp(hour.temperature, units)}, ${hour.condition}, ${hour.precipitationProbability}% chance of precipitation`}
               onPointerEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onBlur={() => setActive(null)}
               className={`flex shrink-0 flex-col items-center rounded-2xl transition-colors ${active === i ? "bg-surface-muted/80" : ""}`}
               style={{ width: COL }}
             >

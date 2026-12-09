@@ -1,19 +1,15 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import svgr from "vite-plugin-svgr";
 
 export default defineConfig({
   plugins: [react(), svgr()],
   server: { port: 3000 },
-  build: {
-    outDir: "build",
-    rollupOptions: {
-      output: {
-        // Firebase is large and rarely changes: keep it in its own cacheable chunk.
-        manualChunks: {
-          firebase: ["firebase/app", "firebase/auth", "firebase/firestore"],
-        },
-      },
-    },
+  build: { outDir: "build" },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    css: false,
+    globals: true,
   },
 });
