@@ -1,8 +1,8 @@
 import SearchIcon from "@mui/icons-material/Search";
 import { IconButton, InputBase, styled } from "@mui/material";
-import { FC } from "react";
+import { FC, FormEvent, useState } from "react";
 
-const SearchWrapper = styled("div")(({ theme }) => ({
+const SearchWrapper = styled("form")(({ theme }) => ({
   display: "flex",
   backgroundColor: "#fff",
   borderRadius: theme.spacing(2),
@@ -26,34 +26,27 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 interface SearchInputProps {
-  value: string;
-  onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onClick: () => void;
-  onPressEnter: () => void;
+  onSearch: (city: string) => void;
 }
 
-export const SearchInput: FC<SearchInputProps> = ({
-  value,
-  onChange,
-  onClick,
-  onPressEnter,
-}) => {
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") {
-      onPressEnter();
-    }
+export const SearchInput: FC<SearchInputProps> = ({ onSearch }) => {
+  const [value, setValue] = useState("");
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const city = value.trim();
+    if (city) onSearch(city);
   };
 
   return (
-    <SearchWrapper>
+    <SearchWrapper role="search" onSubmit={handleSubmit}>
       <StyledInputBase
-        placeholder="Search…"
-        inputProps={{ "aria-label": "search" }}
+        placeholder="Search city…"
+        inputProps={{ "aria-label": "Search city" }}
         value={value}
-        onChange={onChange}
-        onKeyPress={handleKeyPress}
+        onChange={(e) => setValue(e.target.value)}
       />
-      <IconButton onClick={onClick}>
+      <IconButton type="submit" aria-label="Search">
         <SearchIcon />
       </IconButton>
     </SearchWrapper>

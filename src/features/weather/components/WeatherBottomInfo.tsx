@@ -1,6 +1,6 @@
 import { FC } from "react";
 import Box from "@mui/material/Box";
-import { WhiteTypography } from "./WhiteTypography";
+import { WhiteTypography } from "../../../shared/components/WhiteTypography";
 
 interface IProps {
   title: string;

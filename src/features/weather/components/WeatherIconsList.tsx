@@ -1,3 +1,4 @@
+import type { ComponentType, SVGProps } from "react";
 import ClearDayIcon from "../assets/clear-day.svg?react";
 import ClearNightIcon from "../assets/clear-night.svg?react";
 import CloudyIcon from "../assets/cloudy.svg?react";
@@ -8,18 +9,25 @@ import SnowIcon from "../assets/snow.svg?react";
 import DrizzleIcon from "../assets/drizzle.svg?react";
 import ThunderstormsIcon from "../assets/thunderstorms-day-rain.svg?react";
 
-interface WeatherIconList {
-  [key: string]: React.ComponentType<React.SVGProps<SVGSVGElement>>;
-}
+type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
-export const WeatherIconList: WeatherIconList = {
+/** Keyed by lowercase OpenWeatherMap `weather.main` value. */
+export const WeatherIconList: Record<string, IconComponent> = {
   clear: ClearDayIcon,
-  clearNight: ClearNightIcon,
   clouds: CloudyIcon,
   rain: RainIcon,
-  fog: FogIcon,
-  mist: MistIcon,
-  snow: SnowIcon,
   drizzle: DrizzleIcon,
   thunderstorm: ThunderstormsIcon,
+  snow: SnowIcon,
+  mist: MistIcon,
+  smoke: MistIcon,
+  haze: MistIcon,
+  dust: MistIcon,
+  fog: FogIcon,
+  sand: FogIcon,
+  ash: FogIcon,
+  squall: FogIcon,
+  tornado: FogIcon,
 };
+
+export const ClearNightWeatherIcon = ClearNightIcon;
