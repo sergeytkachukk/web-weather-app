@@ -3,9 +3,9 @@ import { useState } from "react";
 import { ErrorCard } from "./ErrorCard";
 import { SearchInput } from "./SearchInput";
 import { WeatherCard } from "./WeatherCard";
-import { useCurrentWeather } from "../hooks/useCurrentWeather";
+import { useDetectedPlace, useWeather } from "../hooks/useWeather";
 import { useGeolocation } from "../hooks/useGeolocation";
-import type { WeatherQuery } from "../api/types";
+import type { Place } from "../api/types";
 
 const Content = styled("main")(({ theme }) => ({
   display: "flex",
@@ -17,25 +17,27 @@ const Content = styled("main")(({ theme }) => ({
 }));
 
 export const WeatherPage = () => {
-  const [city, setCity] = useState<string | null>(null);
+  const [selected, setSelected] = useState<Place | null>(null);
   const geo = useGeolocation();
 
-  // A searched city takes priority over the detected location.
-  const query: WeatherQuery | null = city
-    ? { type: "city", city }
-    : geo.status === "granted"
-      ? { type: "coords", coords: geo.coords }
-      : null;
+  const coords = geo.status === "granted" ? geo.coords : null;
+  const detected = useDetectedPlace(coords);
+  // Weather is requested right away from coordinates; the name is filled in once resolved.
+  const detectedPlace: Place | null = coords
+    ? (detected.data ?? { id: "geo", name: "Current location", ...coords })
+    : null;
 
-  const { data, error, isFetching } = useCurrentWeather(query);
+  // A place chosen in the search takes priority over the detected location.
+  const place = selected ?? detectedPlace;
+  const { data, error, isFetching } = useWeather(place);
 
-  const waitingForLocation = !city && geo.status === "pending";
+  const waitingForLocation = !selected && geo.status === "pending";
   const needsSearch =
-    !city && (geo.status === "denied" || geo.status === "unsupported");
+    !selected && (geo.status === "denied" || geo.status === "unsupported");
 
   return (
     <Content>
-      <SearchInput onSearch={setCity} />
+      <SearchInput onSelect={setSelected} />
 
       {(isFetching || waitingForLocation) && (
         <CircularProgress aria-label="Loading weather" />
@@ -49,7 +51,7 @@ export const WeatherPage = () => {
           message="Search for a city to see its weather."
         />
       ) : (
-        data && <WeatherCard weather={data} />
+        place && data && <WeatherCard place={place} weather={data.current} />
       )}
     </Content>
   );

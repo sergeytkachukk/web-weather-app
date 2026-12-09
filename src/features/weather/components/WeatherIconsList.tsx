@@ -11,7 +11,7 @@ import ThunderstormsIcon from "../assets/thunderstorms-day-rain.svg?react";
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
-/** Keyed by lowercase OpenWeatherMap `weather.main` value. */
+/** Keyed by the lowercase coarse condition from weatherCodes.ts. */
 export const WeatherIconList: Record<string, IconComponent> = {
   clear: ClearDayIcon,
   clouds: CloudyIcon,

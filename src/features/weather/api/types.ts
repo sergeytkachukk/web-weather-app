@@ -1,39 +1,58 @@
-/** Subset of the OpenWeatherMap `/weather` response that we use. */
-export interface OwmCurrentResponse {
-  name: string;
-  visibility?: number;
-  main: {
-    temp: number;
-    feels_like: number;
-    humidity: number;
-    pressure: number;
-  };
-  wind: { speed: number };
-  weather: { id: number; main: string; description: string; icon: string }[];
-  sys: { country?: string };
+export interface Coordinates {
+  lat: number;
+  lon: number;
 }
 
-/** App domain model, independent from the API shape. */
-export interface CurrentWeather {
-  city: string;
+/** A named location the weather can be requested for. */
+export interface Place extends Coordinates {
+  /** Stable id (geocoder id, or "geo" for the detected location). */
+  id: string;
+  name: string;
+  /** Region/state, e.g. "Lombardy". */
+  region?: string;
   country?: string;
+}
+
+export interface CurrentWeather {
   temperature: number;
   feelsLike: number;
+  /** Coarse group used for icons, e.g. "Clear", "Rain". */
   condition: string;
   description: string;
   humidity: number;
   pressure: number;
-  /** km, undefined if the API did not report it */
+  /** km, undefined if not reported */
   visibilityKm?: number;
   /** m/s */
   windSpeed: number;
   isNight: boolean;
 }
 
-export interface Coordinates {
-  lat: number;
-  lon: number;
+export interface HourlyForecast {
+  /** Local time of the place, ISO without offset: "2026-12-09T14:00" */
+  time: string;
+  temperature: number;
+  condition: string;
+  isNight: boolean;
+  precipitationProbability: number;
 }
 
-export type WeatherQuery =
-  { type: "city"; city: string } | { type: "coords"; coords: Coordinates };
+export interface DailyForecast {
+  /** Local date: "2026-12-09" */
+  date: string;
+  condition: string;
+  description: string;
+  tempMax: number;
+  tempMin: number;
+  precipitationProbability: number;
+  sunrise: string;
+  sunset: string;
+}
+
+export interface Weather {
+  current: CurrentWeather;
+  /** Next 24 hours starting from the current hour. */
+  hourly: HourlyForecast[];
+  /** 7 days starting from today. */
+  daily: DailyForecast[];
+}
