@@ -1,54 +1,64 @@
 import SearchIcon from "@mui/icons-material/Search";
-import { IconButton, InputBase, styled } from "@mui/material";
-import { FC, FormEvent, useState } from "react";
+import { Autocomplete, InputAdornment, TextField } from "@mui/material";
+import { FC, useState } from "react";
+import { usePlaceSearch } from "../hooks/useWeather";
+import { useDebouncedValue } from "../../../shared/hooks/useDebouncedValue";
+import type { Place } from "../api/types";
 
-const SearchWrapper = styled("form")(({ theme }) => ({
-  display: "flex",
-  backgroundColor: "#fff",
-  borderRadius: theme.spacing(2),
-  border: "1px solid grey",
-  padding: theme.spacing(1, 5),
-}));
-
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: "inherit",
-  "& .MuiInputBase-input": {
-    padding: theme.spacing(1, 1, 1, 0),
-    transition: theme.transitions.create("width"),
-    width: "100%",
-    [theme.breakpoints.up("sm")]: {
-      width: "12ch",
-      "&:focus": {
-        width: "20ch",
-      },
-    },
-  },
-}));
+export const formatPlace = ({ name, region, country }: Place) =>
+  [name, region, country].filter(Boolean).join(", ");
 
 interface SearchInputProps {
-  onSearch: (city: string) => void;
+  onSelect: (place: Place) => void;
 }
 
-export const SearchInput: FC<SearchInputProps> = ({ onSearch }) => {
-  const [value, setValue] = useState("");
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    const city = value.trim();
-    if (city) onSearch(city);
-  };
+export const SearchInput: FC<SearchInputProps> = ({ onSelect }) => {
+  const [inputValue, setInputValue] = useState("");
+  const debounced = useDebouncedValue(inputValue.trim());
+  const { data: options = [], isFetching } = usePlaceSearch(debounced);
 
   return (
-    <SearchWrapper role="search" onSubmit={handleSubmit}>
-      <StyledInputBase
-        placeholder="Search city…"
-        inputProps={{ "aria-label": "Search city" }}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-      />
-      <IconButton type="submit" aria-label="Search">
-        <SearchIcon />
-      </IconButton>
-    </SearchWrapper>
+    <Autocomplete<Place>
+      sx={{ width: 360, maxWidth: "100%" }}
+      options={options}
+      loading={isFetching}
+      // Filtering is done by the geocoding API, not on the client.
+      filterOptions={(x) => x}
+      getOptionLabel={formatPlace}
+      isOptionEqualToValue={(a, b) => a.id === b.id}
+      getOptionKey={(option) => option.id}
+      value={null}
+      inputValue={inputValue}
+      onInputChange={(_, next, reason) => {
+        if (reason !== "reset") setInputValue(next);
+      }}
+      onChange={(_, place) => {
+        if (!place) return;
+        setInputValue(formatPlace(place));
+        onSelect(place);
+      }}
+      noOptionsText={
+        debounced.length < 2 ? "Type a city name" : "No cities found"
+      }
+      renderInput={(params) => (
+        <TextField
+          {...params}
+          placeholder="Search city…"
+          inputProps={{ ...params.inputProps, "aria-label": "Search city" }}
+          InputProps={{
+            ...params.InputProps,
+            startAdornment: (
+              <InputAdornment position="start">
+                <SearchIcon />
+              </InputAdornment>
+            ),
+          }}
+          sx={{
+            backgroundColor: "#fff",
+            "& .MuiOutlinedInput-root": { borderRadius: 4 },
+          }}
+        />
+      )}
+    />
   );
 };

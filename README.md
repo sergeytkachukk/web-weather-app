@@ -10,17 +10,16 @@ Simple Weather App provides users with real-time weather information, allowing t
 - **Emotion** (via MUI `styled`): CSS-in-JS styling.
 - **React Hooks**: Leveraging the power of functional components and hooks for state management and side effects.
 - **eslint**: A pluggable and configurable linter tool for identifying and fixing problems in JavaScript code.
-- API: https://openweathermap.org
+- Weather data: [Open-Meteo](https://open-meteo.com) (forecast and city search, no API key needed); reverse geocoding by [BigDataCloud](https://www.bigdatacloud.com)
 - **axios**: A promise-based HTTP client for making requests to external APIs.
 
 ## Getting Started
 
-Requires Node 18+ and yarn.
+Requires Node 18+ and yarn. No API keys are needed for the weather data.
 
 ```bash
 git clone https://github.com/sergeytkachukk/web-weather-app.git
 cd web-weather-app
-cp .env.example .env   # then put your OpenWeatherMap key into .env
 yarn
 yarn dev
 ```

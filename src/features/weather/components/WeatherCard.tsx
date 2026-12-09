@@ -3,7 +3,7 @@ import { FC } from "react";
 import { WeatherBottomInfo } from "./WeatherBottomInfo";
 import { WeatherIcon } from "./WeatherIcon";
 import { WhiteTypography } from "../../../shared/components/WhiteTypography";
-import type { CurrentWeather } from "../api/types";
+import type { CurrentWeather, Place } from "../api/types";
 
 const WeatherCardWrapper = styled(Card)(({ theme }) => ({
   borderRadius: 15,
@@ -35,14 +35,15 @@ const StyledBox = styled(Box)(({ theme }) => ({
 }));
 
 interface IProps {
+  place: Place;
   weather: CurrentWeather;
 }
 
-export const WeatherCard: FC<IProps> = ({ weather }) => (
+export const WeatherCard: FC<IProps> = ({ place, weather }) => (
   <WeatherCardWrapper>
     <CardContent>
       <StyledBox>
-        <CityStyling component="h1">{weather.city}</CityStyling>
+        <CityStyling component="h1">{place.name}</CityStyling>
 
         <Box>
           <WhiteTypography variant="subtitle1">
