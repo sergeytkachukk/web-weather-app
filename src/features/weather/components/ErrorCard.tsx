@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { Box, styled } from "@mui/material";
-import { WhiteTypography } from "./WhiteTypography";
+import { WhiteTypography } from "../../../shared/components/WhiteTypography";
 
 const ErrorWrapper = styled(Box)(({ theme }) => ({
   borderRadius: 15,
@@ -12,12 +12,16 @@ const ErrorWrapper = styled(Box)(({ theme }) => ({
 
 interface IProps {
   message: string;
+  title?: string;
 }
 
-export const ErrorCard: FC<IProps> = ({ message }) => {
+export const ErrorCard: FC<IProps> = ({
+  message,
+  title = "Oops! Something went wrong",
+}) => {
   return (
-    <ErrorWrapper>
-      <WhiteTypography variant="h5">Oops! Something went wrong</WhiteTypography>
+    <ErrorWrapper role="alert">
+      <WhiteTypography variant="h5">{title}</WhiteTypography>
 
       <WhiteTypography>{message}</WhiteTypography>
     </ErrorWrapper>
