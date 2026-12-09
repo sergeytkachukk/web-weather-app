@@ -4,6 +4,7 @@ import { useAuth } from "../../features/auth/AuthContext";
 import { Button, buttonClasses } from "../ui/Button";
 import { cn } from "../lib/cn";
 import { ThemeToggle } from "./ThemeToggle";
+import { UnitsToggle } from "./UnitsToggle";
 
 export const Header = () => {
   const { user, loading, logout } = useAuth();
@@ -16,6 +17,7 @@ export const Header = () => {
       </Link>
 
       <div className="ml-auto flex items-center gap-3">
+        <UnitsToggle />
         <ThemeToggle />
 
         {!loading &&

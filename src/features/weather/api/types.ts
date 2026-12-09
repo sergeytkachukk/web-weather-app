@@ -13,6 +13,7 @@ export interface Place extends Coordinates {
   country?: string;
 }
 
+/** Temperatures are in °C and not rounded; format them for display (see format.ts). */
 export interface CurrentWeather {
   temperature: number;
   feelsLike: number;
