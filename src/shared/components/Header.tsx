@@ -1,46 +1,37 @@
-import { Box, Button, styled, Typography } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import Logo from "../assets/logo.svg?react";
 import { useAuth } from "../../features/auth/AuthContext";
-
-const HeaderWrapper = styled("header")(({ theme }) => ({
-  backgroundColor: theme.palette.primary.light,
-  boxShadow: theme.shadows[5],
-  display: "flex",
-  alignItems: "center",
-  padding: theme.spacing(1, 5),
-}));
-
-const HomeLink = styled(RouterLink)({
-  display: "flex",
-  alignItems: "center",
-  textDecoration: "none",
-});
+import { Button, buttonClasses } from "../ui/Button";
+import { cn } from "../lib/cn";
+import { ThemeToggle } from "./ThemeToggle";
 
 export const Header = () => {
   const { user, loading, logout } = useAuth();
 
   return (
-    <HeaderWrapper>
-      <HomeLink to="/">
-        <Typography variant="h4" component="span" mr={2} color="white">
-          Weather App
-        </Typography>
-        <Logo width={100} height={100} aria-hidden />
-      </HomeLink>
+    <header className="mx-auto flex w-full max-w-5xl items-center gap-3 px-4 py-4 sm:px-6">
+      <Link to="/" className="flex items-center gap-2 rounded-lg">
+        <Logo className="h-9 w-9" aria-hidden />
+        <span className="text-lg font-semibold tracking-tight">Weather</span>
+      </Link>
 
-      <Box sx={{ ml: "auto" }}>
+      <div className="ml-auto flex items-center gap-3">
+        <ThemeToggle />
+
         {!loading &&
           (user ? (
-            <Button color="inherit" sx={{ color: "white" }} onClick={logout}>
+            <Button variant="secondary" className="h-9 px-4" onClick={logout}>
               Log out
             </Button>
           ) : (
-            <Button component={RouterLink} to="/login" sx={{ color: "white" }}>
+            <Link
+              to="/login"
+              className={cn(buttonClasses("secondary"), "h-9 px-4")}
+            >
               Log in
-            </Button>
+            </Link>
           ))}
-      </Box>
-    </HeaderWrapper>
+      </div>
+    </header>
   );
 };
